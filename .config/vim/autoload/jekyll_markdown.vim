@@ -29,3 +29,6 @@ function! jekyll_markdown#GetHeader()
 	endif
 	return "---\ntitle: _" . l:stripped_title . "_\n---\n\n"
 endfunction
+
+
+" TODO: Add function that can switch to arbitrary category.

@@ -6,6 +6,10 @@ source <sfile>:h/markdown.vim
 nnoremap <buffer> <localleader>a :%!cd "$(git rev-parse --show-toplevel)" && python _util/tag/autotag.py "%:p" "autotags.json"<CR>
 nnoremap <buffer> <localleader>p :call jekyll_markdown#PublishNote()<CR>
 
+" When inserting links, I often have text I want to copy in "0, and text I want
+" to paste "+. Adding this mapping makes this a lot easier.
+" TODO: Move this to the regular markdown plugin.
+
 " Convenience abbreviations.
 
 " Expand `sp` to a span template and position cursor inside `class` attribute.

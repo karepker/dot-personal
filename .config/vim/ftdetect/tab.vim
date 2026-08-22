@@ -1,1 +1,1 @@
-au BufRead,BufNewFile *.tab setlocal filetype text
+au BufRead,BufNewFile *.tab setlocal filetype=text

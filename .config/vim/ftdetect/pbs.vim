@@ -1,2 +1,2 @@
-au BufRead,BufNewFile *.pbs setlocal filetype sh
+au BufRead,BufNewFile *.pbs setlocal filetype=sh
 

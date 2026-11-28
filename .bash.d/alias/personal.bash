@@ -9,7 +9,15 @@ alias pylint='pylint --extension-pkg-whitelist=numpy'
 # Git aliases
 alias gs='git status'  # Take precedence over ghostscript `gs` command.
 alias gb='git branch'
-alias gd='git difftool'
+# Use the configured diff tool (gvimdiff) when sitting at a graphical session,
+# but plain vimdiff over SSH or without a display.
+gd() {
+	if [[ -z $SSH_CONNECTION && -n ${DISPLAY}${WAYLAND_DISPLAY} ]]; then
+		git difftool "$@"
+	else
+		git difftool --tool=vimdiff "$@"
+	fi
+}
 
 # Makes ghostscript callable.
 alias ghostscript='/usr/bin/gs'
